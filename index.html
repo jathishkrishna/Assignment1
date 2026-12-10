@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Jathish Krishna K S | Web Lab - Assignment 1</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#222}
+header{background:linear-gradient(90deg,#2f4f8f,#4a78c2);color:#fff;text-align:center;padding:1.2rem 1rem}
+header h1{font-size:1.5rem;margin-bottom:.6rem}
+nav ul{list-style:none;display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:.95rem}
+nav a:hover,nav a.active{color:#9ec1ff}
+.page{display:none;max-width:700px;margin:1.5rem auto;background:#fff;border:2px solid #2f4f8f;border-radius:12px;padding:1.5rem}
+.page.show{display:block}
+@media(max-width:740px){.page{margin:1rem}}
+.home{text-align:center}
+.avatar{width:130px;height:130px;border-radius:50%;border:3px solid #2f4f8f;margin-bottom:1rem}
+.home h2 span{color:#2f6fd6}
+.home p{margin:.8rem 0}
+button{background:#2f6fd6;color:#fff;border:0;padding:.6rem 1.3rem;border-radius:5px;cursor:pointer;font-size:1rem}
+button:hover{background:#1f4fa8}
+.resume-header{text-align:center}
+.designation{color:#2f6fd6;margin:.3rem 0}
+.page h3{border-bottom:2px solid #2f4f8f;margin:1.2rem 0 .5rem;padding-bottom:2px}
+.page ul.l{margin-left:1.3rem}
+.page ul.l li{margin:.3rem 0}
+table{width:100%;border-collapse:collapse}
+th{background:#2f4f8f;color:#fff;text-align:left;width:35%;padding:.7rem;border-bottom:1px solid #fff}
+td{padding:.7rem;border-bottom:1px dotted #aaa}
+</style>
+</head>
+<body>
+<header>
+  <h1>A Jathish Krishna K S</h1>
+  <nav><ul>
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#biodata">Bio-data</a></li>
+  </ul></nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page home show">
+  <svg class="avatar" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2f4f8f"/><circle cx="50" cy="38" r="17" fill="#dce4f5"/><ellipse cx="50" cy="92" rx="32" ry="30" fill="#dce4f5"/></svg>
+  <h2>Hello, I'm <span>A Jathish Krishna K S</span></h2>
+  <p>I'm a Computer Science Engineering student (5th Semester, Section A) passionate about web development.</p>
+  <button id="showMore">Show More</button>
+  <p id="extraInfo" style="display:none;">I love solving problems, exploring new technologies, and building cool projects!</p>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="page">
+  <div class="resume-header">
+    <h2>A Jathish Krishna K S</h2>
+    <p class="designation">Computer Science Engineering Student</p>
+    <p><a href="mailto:jathishkrishna@outlook.com">jathishkrishna@outlook.com</a></p>
+  </div>
+  <h3>Objective</h3>
+  <p>To begin my career as a Full Stack Developer in a reputed organization where I can apply my technical skills, enhance my problem-solving abilities, and keep learning.</p>
+  <h3>Education</h3>
+  <ul class="l">
+    <li><strong>B.E in Computer Science and Engineering</strong> &ndash; Canara Engineering College (2023-2027)</li>
+    <li><strong>12th (Science)</strong> &ndash; Your PU College &ndash; XX%</li>
+    <li><strong>10th</strong> &ndash; Your High School &ndash; XX%</li>
+  </ul>
+  <h3>Technical Skills</h3>
+  <ul class="l">
+    <li><strong>Languages:</strong> C, Java, Python</li>
+    <li><strong>Web Technologies:</strong> HTML, CSS, JavaScript, jQuery, PHP</li>
+    <li><strong>Database:</strong> MySQL</li>
+    <li><strong>Tools:</strong> Git, VS Code</li>
+  </ul>
+  <h3>Projects</h3>
+  <ul class="l"><li><strong>Dhwani</strong> &ndash; Civic grievance platform (VTU mini project)</li></ul>
+  <h3>Languages Known</h3>
+  <ul class="l"><li>English</li><li>Hindi</li><li>Kannada</li></ul>
+</section>
+
+<!-- BIO-DATA -->
+<section id="biodata" class="page">
+  <table>
+    <tr><th>Name</th><td>A Jathish Krishna K S</td></tr>
+    <tr><th>Father's Name</th><td>Father's Name</td></tr>
+    <tr><th>Date of Birth</th><td>20 April 2006</td></tr>
+    <tr><th>Gender</th><td>Male</td></tr>
+    <tr><th>Nationality</th><td>Indian</td></tr>
+    <tr><th>Address</th><td>City, Karnataka</td></tr>
+    <tr><th>Languages Known</th><td>English, Kannada, Hindi</td></tr>
+    <tr><th>Contact</th><td>jathishkrishna@outlook.com</td></tr>
+  </table>
+</section>
+
+<script>
+$(document).ready(function () {
+  // Page switching with the URL hash (multi-page feel in one file)
+  function route() {
+    var id = location.hash.replace('#', '') || 'home';
+    if (!$('#' + id).length) id = 'home';
+    $('.page').removeClass('show'); $('#' + id).addClass('show');
+    $('nav a').removeClass('active').filter('[href="#' + id + '"]').addClass('active');
+  }
+  $(window).on('hashchange', route); route();
+
+  // Home: show more / less
+  $("#showMore").click(function () { $("#extraInfo").slideToggle(); });
+});
+</script>
+</body>
+</html>
